@@ -1,0 +1,371 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f4f9;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+}
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Encabezado fijo superior */
+.main-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #ffffff;
+    border-bottom: 1px solid #e0e0e0;
+    padding: 10px 20px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+    gap: 12px;
+}
+
+/* Área de título y estado */
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+}
+
+#doc-title {
+    font-family: inherit;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #1f1f1f;
+    border: 1px solid transparent;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: transparent;
+    width: 100%;
+    max-width: 340px;
+    outline: none;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#doc-title:focus, #doc-title:hover {
+    border-color: #d2e3fc;
+    background: #f8f9ff;
+}
+
+/* Indicador de estado de guardado */
+#save-status {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #80868b;
+    white-space: nowrap;
+    transition: color 0.3s ease, opacity 0.3s ease;
+    opacity: 0;
+}
+
+#save-status.visible {
+    opacity: 1;
+}
+
+#save-status.saving {
+    color: #80868b;
+}
+
+#save-status.saved {
+    color: #1e8e3e;
+}
+
+/* Contenedor derecho */
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+/* Botón compartir */
+.share-trigger {
+    background-color: #1a73e8;
+    color: #ffffff;
+    border: none;
+    padding: 8px 18px;
+    font-size: 0.85rem;
+    font-family: inherit;
+    font-weight: 600;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+    white-space: nowrap;
+}
+
+.share-trigger:hover {
+    background-color: #1765cc;
+    box-shadow: 0 1px 4px rgba(26,115,232,0.4);
+}
+
+.share-trigger:active {
+    background-color: #1558b0;
+}
+
+/* Avatares de usuarios colaborativos */
+#users-container {
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+
+.avatar-list {
+    display: flex;
+    flex-direction: row-reverse;
+    gap: 4px;
+    align-items: center;
+}
+
+.user-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    cursor: default;
+    position: relative;
+    border: 2px solid #ffffff;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+    user-select: none;
+    transition: transform 0.15s ease;
+}
+
+.user-avatar:hover {
+    transform: scale(1.1);
+    z-index: 5;
+}
+
+.user-avatar::after {
+    content: attr(data-name);
+    position: absolute;
+    top: 120%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(32, 33, 36, 0.9);
+    color: #fff;
+    padding: 5px 10px;
+    font-size: 0.72rem;
+    font-weight: 500;
+    border-radius: 6px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s ease, top 0.15s ease;
+    z-index: 110;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+    text-transform: none;
+}
+
+.user-avatar:hover::after {
+    opacity: 1;
+    top: 135%;
+}
+
+/* Menú desplegable para descarga */
+.menu-bar {
+    background: #f8f9fa;
+    border-bottom: 1px solid #e0e0e0;
+    padding: 4px 16px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.menu-trigger {
+    background-color: transparent;
+    color: #444444;
+    border: none;
+    padding: 6px 10px;
+    font-size: 0.82rem;
+    font-family: inherit;
+    font-weight: 500;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.menu-trigger:hover {
+    background-color: #e8eaed;
+    color: #111111;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #ffffff;
+    min-width: 210px;
+    box-shadow: 0px 4px 20px rgba(0,0,0,0.12);
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    z-index: 100;
+    padding: 6px 0;
+    margin-top: 4px;
+}
+
+.dropdown-menu button {
+    color: #3c4043;
+    padding: 9px 16px;
+    display: block;
+    width: 100%;
+    border: none;
+    background: none;
+    text-align: left;
+    font-size: 0.84rem;
+    font-family: inherit;
+    font-weight: 400;
+    cursor: pointer;
+    transition: background 0.12s;
+}
+
+.dropdown-menu button:hover {
+    background-color: #f1f3f4;
+}
+
+/* Contenedor central de la hoja de papel */
+.paper-area {
+    flex: 1;
+    background-color: #f0f4f9;
+    padding: 32px 20px 60px;
+    display: flex;
+    justify-content: center;
+}
+
+.paper-sheet {
+    background: #ffffff;
+    width: 100%;
+    max-width: 816px;
+    min-height: 1056px;
+    border-radius: 2px;
+    box-shadow:
+        0 1px 3px rgba(0,0,0,0.12),
+        0 4px 16px rgba(0,0,0,0.08);
+}
+
+/* Editor Quill adaptable */
+#editor-container {
+    min-height: 1056px;
+}
+
+.ql-toolbar.ql-snow {
+    border: none !important;
+    border-bottom: 1px solid #e8eaed !important;
+    padding: 8px 12px !important;
+    position: sticky;
+    top: 57px;
+    z-index: 40;
+    background: #ffffff;
+}
+
+.ql-container.ql-snow {
+    border: none !important;
+    font-size: 1rem;
+    font-family: 'Georgia', serif;
+}
+
+.ql-editor {
+    padding: 48px 72px !important;
+    min-height: 960px !important;
+    line-height: 1.7;
+    color: #1f1f1f;
+}
+
+.ql-editor.ql-blank::before {
+    color: #b0b8c1;
+    font-style: normal;
+    left: 72px !important;
+}
+
+/* Cursores colaborativos */
+.ql-cursor {
+    pointer-events: none;
+    z-index: 10;
+}
+
+.ql-cursor-flag {
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    white-space: nowrap;
+    color: white;
+    font-size: 11px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: bold;
+    user-select: none;
+    font-family: 'Inter', sans-serif;
+}
+
+/* Áreas de selección colaborativa */
+.yRemoteSelection,
+[class*="yRemoteSelection"] {
+    background-color: rgba(26, 115, 232, 0.2) !important;
+    border-radius: 2px;
+}
+
+.yRemoteSelectionHead,
+[class*="yRemoteSelectionHead"] {
+    border-left: 2px solid rgba(26, 115, 232, 0.8);
+}
+
+/* Diseño responsive para dispositivos móviles */
+@media (max-width: 768px) {
+    .main-header {
+        padding: 8px 12px;
+    }
+
+    #doc-title {
+        font-size: 1rem;
+        max-width: 160px;
+    }
+
+    .ql-editor {
+        padding: 24px 24px !important;
+    }
+
+    .paper-area {
+        padding: 0 0 40px;
+    }
+
+    .paper-sheet {
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .share-trigger {
+        padding: 7px 12px;
+        font-size: 0.8rem;
+    }
+
+    #save-status {
+        display: none;
+    }
+}

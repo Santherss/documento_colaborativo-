@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Docs — Mis Documentos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background: #f8f9fa;
+            min-height: 100vh;
+            color: #202124;
+        }
+
+        /* Cabecera principal */
+        .home-header {
+            background: #ffffff;
+            border-bottom: 1px solid #e0e0e0;
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: #1a73e8;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .logo-text {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #1f1f1f;
+        }
+
+        /* Sección superior de bienvenida y acciones */
+        .hero-strip {
+            background: linear-gradient(135deg, #1a73e8 0%, #0d47a1 100%);
+            padding: 28px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .hero-text h1 {
+            color: #fff;
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .hero-text p {
+            color: rgba(255,255,255,0.8);
+            font-size: 0.9rem;
+        }
+
+        .btn-nuevo-doc {
+            background: #ffffff;
+            color: #1a73e8;
+            border: none;
+            padding: 12px 24px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            font-weight: 700;
+            border-radius: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+            transition: box-shadow 0.2s, transform 0.15s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            flex-shrink: 0;
+        }
+
+        .btn-nuevo-doc:hover {
+            box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+            transform: translateY(-1px);
+        }
+
+        .btn-nuevo-doc:active {
+            transform: translateY(0);
+        }
+
+        /* Contenido principal */
+        .main-content {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 32px 24px;
+        }
+
+        .section-title {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #5f6368;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 16px;
+        }
+
+        /* Rejilla de tarjetas de documentos */
+        .docs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .doc-card {
+            background: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: box-shadow 0.2s, border-color 0.2s, transform 0.15s;
+            text-decoration: none;
+            display: block;
+        }
+
+        .doc-card:hover {
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            border-color: #1a73e8;
+            transform: translateY(-2px);
+        }
+
+        .doc-card-preview {
+            height: 140px;
+            background: linear-gradient(160deg, #f8f9ff 0%, #e8f0fe 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid #e8eaed;
+            position: relative;
+        }
+
+        .doc-preview-lines {
+            width: 70%;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .doc-preview-line {
+            height: 5px;
+            background: #c5cae9;
+            border-radius: 3px;
+        }
+
+        .doc-preview-line:nth-child(1) { width: 90%; }
+        .doc-preview-line:nth-child(2) { width: 75%; }
+        .doc-preview-line:nth-child(3) { width: 85%; }
+        .doc-preview-line:nth-child(4) { width: 60%; }
+
+        .doc-card-info {
+            padding: 12px 14px;
+        }
+
+        .doc-card-title {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #202124;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 4px;
+        }
+
+        .doc-card-date {
+            font-size: 0.75rem;
+            color: #80868b;
+        }
+
+        /* Estado vacío (sin documentos) */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #80868b;
+        }
+
+        .empty-state svg {
+            opacity: 0.3;
+            margin-bottom: 16px;
+        }
+
+        .empty-state h2 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #5f6368;
+            margin-bottom: 8px;
+        }
+
+        .empty-state p {
+            font-size: 0.9rem;
+        }
+
+        /* Pantalla de carga */
+        .loading-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #80868b;
+            font-size: 0.9rem;
+        }
+
+        .spinner {
+            width: 32px;
+            height: 32px;
+            border: 3px solid #e0e0e0;
+            border-top-color: #1a73e8;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 16px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Soporte adaptable para pantallas móviles */
+        @media (max-width: 600px) {
+            .hero-strip { flex-direction: column; text-align: center; }
+            .docs-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="home-header">
+        <a href="/" class="logo">
+            <div class="logo-icon">
+                <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+                    <rect x="2" y="3" width="18" height="2" rx="1" fill="white"/>
+                    <rect x="2" y="10" width="18" height="2" rx="1" fill="white"/>
+                    <rect x="2" y="17" width="12" height="2" rx="1" fill="white"/>
+                </svg>
+            </div>
+            <span class="logo-text">Docs</span>
+        </a>
+    </header>
+
+    <div class="hero-strip">
+        <div class="hero-text">
+            <h1>Mis Documentos</h1>
+            <p>Crea, edita y colabora en tiempo real con cualquier persona</p>
+        </div>
+        <button class="btn-nuevo-doc" id="btn-nuevo" onclick="crearNuevoDoc()">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                <path d="M9 3v12M3 9h12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+            Nuevo documento
+        </button>
+    </div>
+
+    <div class="main-content">
+        <p class="section-title">Recientes</p>
+        <div id="docs-container">
+            <div class="loading-state">
+                <div class="spinner"></div>
+                Cargando documentos...
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Formatea la fecha en un formato relativo y legible
+        function formatearFecha(isoString) {
+            const fecha = new Date(isoString);
+            const ahora = new Date();
+            const diffMs = ahora - fecha;
+            const diffMin = Math.floor(diffMs / 60000);
+            const diffHoras = Math.floor(diffMs / 3600000);
+            const diffDias = Math.floor(diffMs / 86400000);
+
+            if (diffMin < 1) return 'Hace un momento';
+            if (diffMin < 60) return `Hace ${diffMin} min`;
+            if (diffHoras < 24) return `Hace ${diffHoras} h`;
+            if (diffDias === 1) return 'Ayer';
+            if (diffDias < 7) return `Hace ${diffDias} días`;
+            return fecha.toLocaleDateString('es', { day: 'numeric', month: 'short', year: 'numeric' });
+        }
+
+        // Recupera la lista de documentos y los renderiza en la rejilla
+        async function cargarDocumentos() {
+            try {
+                const res = await fetch('/api/documentos');
+                const docs = await res.json();
+                const container = document.getElementById('docs-container');
+
+                if (!docs.length) {
+                    container.innerHTML = `
+                        <div class="empty-state">
+                            <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+                                <rect x="12" y="8" width="40" height="48" rx="4" stroke="#5f6368" stroke-width="3"/>
+                                <rect x="20" y="20" width="24" height="3" rx="1.5" fill="#5f6368"/>
+                                <rect x="20" y="29" width="24" height="3" rx="1.5" fill="#5f6368"/>
+                                <rect x="20" y="38" width="16" height="3" rx="1.5" fill="#5f6368"/>
+                            </svg>
+                            <h2>No tienes documentos aún</h2>
+                            <p>Haz clic en "Nuevo documento" para comenzar</p>
+                        </div>`;
+                    return;
+                }
+
+                container.innerHTML = `<div class="docs-grid">${docs.map(doc => `
+                    <a href="/doc/${doc.sala_id}" class="doc-card">
+                        <div class="doc-card-preview">
+                            <div class="doc-preview-lines">
+                                <div class="doc-preview-line"></div>
+                                <div class="doc-preview-line"></div>
+                                <div class="doc-preview-line"></div>
+                                <div class="doc-preview-line"></div>
+                            </div>
+                        </div>
+                        <div class="doc-card-info">
+                            <div class="doc-card-title" title="${doc.titulo || 'Documento sin título'}">${doc.titulo || 'Documento sin título'}</div>
+                            <div class="doc-card-date">${formatearFecha(doc.actualizado_en)}</div>
+                        </div>
+                    </a>`).join('')}
+                </div>`;
+            } catch (e) {
+                document.getElementById('docs-container').innerHTML =
+                    '<div class="empty-state"><h2>Error al cargar documentos</h2><p>Verifica que el servidor esté encendido</p></div>';
+            }
+        }
+
+        // Llama a la API para crear un nuevo documento y redirige al editor
+        async function crearNuevoDoc() {
+            const btn = document.getElementById('btn-nuevo');
+            btn.textContent = 'Creando...';
+            btn.disabled = true;
+            try {
+                const res = await fetch('/api/documentos', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ titulo: 'Documento sin título' })
+                });
+                const { salaId } = await res.json();
+                window.location.href = `/doc/${salaId}`;
+            } catch (e) {
+                alert('No se pudo crear el documento. Verifica que el servidor esté encendido.');
+                btn.innerHTML = '+ Nuevo documento';
+                btn.disabled = false;
+            }
+        }
+
+        cargarDocumentos();
+    </script>
+
+</body>
+</html>

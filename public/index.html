@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doc</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.snow.css" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <header class="main-header">
+            <div class="header-left">
+                <a href="/" title="Ir al inicio" style="display:flex;align-items:center;text-decoration:none;flex-shrink:0;">
+                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="28" height="28" rx="4" fill="#1a73e8"/>
+                        <rect x="7" y="8" width="14" height="2" rx="1" fill="white"/>
+                        <rect x="7" y="13" width="14" height="2" rx="1" fill="white"/>
+                        <rect x="7" y="18" width="9" height="2" rx="1" fill="white"/>
+                    </svg>
+                </a>
+                <input type="text" id="doc-title" value="Documento sin título" placeholder="Nombre del documento">
+                <span id="save-status"></span>
+            </div>
+            
+            <div class="header-right">
+                <button id="btn-share" class="share-trigger">Compartir</button>
+                
+                <div id="users-container">
+                    <div id="users-list" class="avatar-list">
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="menu-bar">
+            <div class="dropdown">
+                <button id="btn-dropdown" class="menu-trigger">Descargar ▼</button>
+                <div id="dropdown-content" class="dropdown-menu">
+                    <button id="btn-pdf">Documento PDF (.pdf)</button>
+                    <button id="btn-word">Microsoft Word (.doc)</button>
+                    <button id="btn-txt">Texto sin Formato (.txt)</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="paper-area">
+            <div class="paper-sheet">
+                <div id="editor-container"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/quill-cursors@4.0.2/dist/quill-cursors.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script type="module" src="/client.js"></script>
+
+</body>
+</html>
